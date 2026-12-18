@@ -238,10 +238,3 @@ The final cleaned dataset can be directly used for machine learning models such 
 
 ---
 
-## 👨‍💻 Author
-
-Mirza Sharif Baig
-
-Data Science | Machine Learning | Business Analytics
-
-This project demonstrates practical skills in data preparation, exploratory data analysis, feature engineering, business intelligence, and customer analytics.
