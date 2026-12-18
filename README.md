@@ -1,240 +1,215 @@
 # The_Skybrisk_Internship_month_3_assignment
+## 📋 Project Overview
 
-# 📞 Telecom Customer Churn Data Preparation & Exploratory Data Analysis
+This project presents a comparative analysis of two different domains using data analytics:
 
-## 📌 Project Overview
+* 📉 **Customer Churn Analysis (Telecom Industry)**
+* 🎬 **Netflix Titles Analysis (Entertainment Industry)**
 
-Customer churn is one of the most critical challenges faced by telecom companies. Acquiring new customers is significantly more expensive than retaining existing ones. This project focuses on preparing customer data for predictive modeling through comprehensive data cleaning, feature engineering, and exploratory data analysis (EDA).
-
-The objective is to identify patterns associated with customer churn and generate actionable business insights that can help improve customer retention strategies.
-
----
-
-## 🎯 Business Problem
-
-Telecom companies experience revenue loss when customers discontinue their services. Understanding the characteristics and behaviors of customers who are likely to churn enables organizations to implement targeted retention campaigns and improve customer satisfaction.
-
-This project aims to:
-
-* Prepare raw customer data for analytics and machine learning.
-* Identify factors influencing customer churn.
-* Generate business-driven insights through data visualization.
-* Create a clean dataset ready for predictive modeling.
+The goal is to apply a **common data science workflow** to extract insights and support decision-making in both domains.
 
 ---
 
-## 📂 Dataset
+## 🎯 Project Objectives
 
-**Dataset:** IBM Telco Customer Churn Dataset
-
-**Source:** Kaggle
-
-**Records:** 7,043 Customers
-
-**Features:** 21 Variables
-
-The dataset contains:
-
-* Customer demographics
-* Account information
-* Service subscriptions
-* Billing details
-* Contract information
-* Churn status
+| Project        | Domain                | Goal                   | Dataset Size                 |
+| -------------- | --------------------- | ---------------------- | ---------------------------- |
+| Customer Churn | Business (Telecom)    | Predict customer churn | 7,043 customers, 21 features |
+| Netflix Titles | Entertainment (Media) | Analyze content trends | 8,800+ titles, 12 features   |
 
 ---
 
-## 🛠 Technologies Used
+# 📊 Project 1: Customer Churn
 
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Scikit-Learn
-* Jupyter Notebook
+## 📌 Problem Statement
+
+Identify customers who are likely to leave the telecom service and understand the factors influencing churn.
 
 ---
 
-## 📋 Project Workflow
+## 🔍 Key Findings
 
-### 1. Data Understanding
-
-* Loaded dataset and examined structure.
-* Reviewed feature descriptions and data types.
-* Generated descriptive statistics.
-* Identified missing and inconsistent values.
-
-### 2. Data Cleaning
-
-* Detected blank values in `TotalCharges`.
-* Converted `TotalCharges` from object to numeric datatype.
-* Removed invalid records.
-* Checked for duplicate observations.
-* Validated data quality.
-
-### 3. Feature Engineering
-
-Created additional features including:
-
-#### TenureGroup
-
-Customer tenure segmented into groups:
-
-* 0–12 Months
-* 13–24 Months
-* 25–36 Months
-* 37–48 Months
-* 49–60 Months
-* 61–72 Months
-
-#### AvgMonthlySpend
-
-Calculated average customer spending using:
-
-Average Monthly Spend = TotalCharges / Tenure
-
-#### Encoding
-
-* Converted binary Yes/No features into numeric values.
-* Applied one-hot encoding to categorical variables.
-
-### 4. Exploratory Data Analysis (EDA)
-
-Performed extensive analysis using:
-
-* Churn Distribution Countplots
-* Contract Type vs Churn Analysis
-* Monthly Charges Distribution
-* Correlation Heatmaps
-* Customer Tenure Analysis
-* Service Subscription Analysis
+* Month-to-month contract customers show the highest churn rate
+* Most churn occurs within the first 12 months
+* Customers with higher monthly charges are more likely to churn
+* Customers using multiple services tend to stay longer
+* Tenure and contract type are strong indicators of churn
 
 ---
 
-## 📊 Key Visualizations
+## ⚙️ Features Created
 
-### Customer Churn Distribution
-
-Analyzed overall churn rates across the customer base.
-
-### Contract Type vs Churn
-
-Compared churn behavior across:
-
-* Month-to-Month Contracts
-* One-Year Contracts
-* Two-Year Contracts
-
-### Monthly Charges vs Churn
-
-Evaluated the relationship between customer spending and churn.
-
-### Correlation Heatmap
-
-Identified relationships between numerical variables and churn indicators.
+| Feature      | Description                         |
+| ------------ | ----------------------------------- |
+| TenureGroup  | Categorized tenure into time groups |
+| ServiceCount | Total number of services used       |
 
 ---
 
-## 🔍 Key Insights
+## 💡 Recommendations
 
-### Insight 1
-
-Customers with month-to-month contracts exhibit significantly higher churn rates compared to customers with long-term contracts.
-
-### Insight 2
-
-Customers with higher monthly charges are more likely to churn.
-
-### Insight 3
-
-New customers (0–12 months tenure) demonstrate the highest churn behavior.
-
-### Insight 4
-
-Fiber optic internet customers show higher churn rates than DSL customers.
-
-### Insight 5
-
-Electronic check payment users have a greater tendency to churn.
+* Promote long-term contracts to reduce churn
+* Provide offers for new customers (0–12 months)
+* Reduce high monthly charges with discounts
+* Encourage bundled service usage
+* Promote automatic payment methods
 
 ---
 
-## 💡 Business Recommendations
+# 🎬 Project 2: Netflix Titles
 
-### Improve Customer Onboarding
+## 📌 Problem Statement
 
-Develop engagement programs targeting customers within their first year.
-
-### Promote Long-Term Contracts
-
-Offer incentives encouraging migration from month-to-month plans to annual contracts.
-
-### Review Pricing Strategy
-
-Evaluate pricing models for customers with high monthly charges.
-
-### Improve Service Quality
-
-Investigate customer satisfaction among fiber optic subscribers.
-
-### Build Retention Programs
-
-Create targeted retention campaigns for high-risk customer segments.
+Analyze Netflix’s content library to identify trends, popular genres, and distribution patterns.
 
 ---
 
-## 📁 Project Structure
+## 🔍 Key Findings
 
-```text
-month3_ChurnPrediction/
-│
-├── data/
-│   ├── raw/
-│   └── cleaned/
-│
-├── notebooks/
-│   └── 01_customer_churn_eda.ipynb
-│
-├── visuals/
-│
-├── reports/
-│
-├── presentation/
-│
-├── README.md
-├── requirements.txt
-└── .gitignore
-```
+* Movies dominate Netflix content compared to TV shows
+* Content production increased significantly over time
+* Drama and comedy are among the most popular genres
+* USA produces the most content
+* Mature-rated content dominates the platform
 
-## 📈 Results
+---
 
-Successfully transformed raw customer data into an analytics-ready dataset through:
+## ⚙️ Features Created
 
-* Data Cleaning
-* Data Validation
-* Feature Engineering
+| Feature           | Description                        |
+| ----------------- | ---------------------------------- |
+| Release Trends    | Used for analyzing content growth  |
+| Duration Analysis | Extracted movie duration & seasons |
+| Content Type      | Movie vs TV Show classification    |
+
+---
+
+## 💡 Recommendations
+
+* Increase investment in TV shows
+* Expand international content
+* Focus on popular genres
+* Release content during peak seasons
+* Diversify content ratings
+
+---
+
+# 📈 Comparative Analysis
+
+## 🔄 Same Workflow, Different Domains
+
+| Step                | Customer Churn                               | Netflix Titles                         |
+| ------------------- | -------------------------------------------- | -------------------------------------- |
+| Data Cleaning       | Handled missing values, converted data types | Cleaned text data, handled null values |
+| Feature Engineering | Tenure groups, service count                 | Duration, release trends               |
+| Visualization       | Bar charts, boxplots, heatmaps               | Line plots, bar charts, pie charts     |
+| Key Insight         | Contract affects churn                       | Movies dominate content                |
+| Business Action     | Retention strategies                         | Content strategy                       |
+
+---
+
+## ⚖️ Key Differences
+
+| Aspect        | Churn (Business)        | Netflix (Entertainment) |
+| ------------- | ----------------------- | ----------------------- |
+| Focus         | Customer behavior       | Content trends          |
+| Data Type     | Numerical + categorical | Text + categorical      |
+| Goal          | Retention               | Growth                  |
+| Time Analysis | Tenure                  | Release trends          |
+
+---
+
+# 📊 Visualizations Gallery
+
+## 📉 Customer Churn Visuals
+
+* Customer churn distribution (count plot)
+* Contract type vs churn (bar chart)
+* Internet service vs churn (bar chart)
+* Payment method impact (bar chart)
+* Monthly charges distribution (histogram)
+* Monthly charges vs churn (boxplot)
+* Total charges vs churn (boxplot)
+* Tenure distribution (histogram)
+* Tenure vs churn (density plot)
+* Demographic analysis (gender, senior citizen)
+* Correlation heatmap
+* Feature importance (bar chart)
+* Confusion matrix
+* ROC curve
+
+---
+
+## 🎬 Netflix Titles Visuals
+
+* Movies vs TV shows (count plot)
+* Movies vs TV shows (pie chart)
+* Content release trend (line plot)
+* Top 10 genres (bar chart)
+* Top 10 countries (bar chart)
+* Rating distribution (bar chart)
+* Duration distribution (histogram)
+* Content growth over time (line plot)
+* Genre distribution (bar chart)
+* Country-wise content analysis
+* Word cloud of descriptions
+* Content trend heatmap
+
+---
+
+# 🛠️ Technologies Used
+
+| Category         | Tools                           |
+| ---------------- | ------------------------------- |
+| Language         | Python                          |
+| Data Processing  | Pandas, NumPy                   |
+| Visualization    | Matplotlib, Seaborn             |
+| Machine Learning | Scikit-learn                    |
+| Environment      | Jupyter Notebook / Google Colab |
+
+---
+
+# 📝 Presentation Topics
+
+* Project Overview
+* Data Cleaning & Feature Engineering
 * Exploratory Data Analysis
-* Business Insight Generation
-
-The final cleaned dataset can be directly used for machine learning models such as:
-
-* Logistic Regression
-* Random Forest
-* XGBoost
-* Gradient Boosting
-* Customer Churn Prediction Systems
+* Model Building & Evaluation
+* Key Insights
+* Business Recommendations
 
 ---
 
-## 🚀 Future Enhancements
+# ✅ Key Learnings
 
-* Customer Churn Prediction Model
-* Feature Importance Analysis
-* SHAP Explainability
-* Interactive Power BI Dashboard
-* Streamlit Deployment
-* Automated Retention Recommendation System
+## 🔧 Technical Takeaways
+
+* Data cleaning is the most important step
+* Feature engineering improves model accuracy
+* Visualization helps understand patterns
+* Proper preprocessing improves performance
 
 ---
+
+## 💼 Business Takeaways
+
+* Customer behavior drives churn
+* Early-stage customers need attention
+* Content strategy drives engagement
+* Clear insights are more valuable than complex models
+
+---
+
+# 🎯 Final Conclusion
+
+This project demonstrates that the **data science workflow is universal**.
+Whether analyzing telecom customer churn or Netflix content trends, the same steps apply effectively.
+
+The key difference lies in **domain knowledge**, which helps transform data into actionable insights.
+
+---
+
+## ⭐
+
+If you found this project useful, give it a star!
 
